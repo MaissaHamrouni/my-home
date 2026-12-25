@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hide a gift in my home</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6efe4;--card:#fffaf5;--ink:#3b1f1a;--soft:#765248;--accent:#7d2434;--on:#fff;--line:#d8bba9;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#24140f;--card:#37211a;--ink:#fbeee4;--soft:#cdaea0;--accent:#f0a58c;--on:#35140c;--line:#624135;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#24140f;--card:#37211a;--ink:#fbeee4;--soft:#cdaea0;--accent:#f0a58c;--on:#35140c;--line:#624135;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,sans-serif}
+main{max-width:760px;margin:auto;padding:20px 14px}
+h1,h2{font-family:Fraunces,serif;margin:0 0 6px}p{color:var(--soft);margin:6px 0 14px}
+#room{position:relative;border:3px solid #c9a45c;border-radius:18px;overflow:hidden}#room svg{display:block;width:100%}
+.spot{position:absolute;width:44px;height:44px;margin:-22px;border-radius:50%;border:1px solid #f3d57f;background:#0003;color:#fff;cursor:pointer;font-size:22px;line-height:1;padding:0}
+.spot[aria-pressed=true]{background:#7d2434;border-style:solid}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-top:14px}
+label{display:block;font-weight:700;margin-top:10px}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px}
+#send{width:100%;margin-top:14px;padding:12px;border:0;border-radius:99px;background:var(--accent);color:var(--on);font:700 1rem Nunito,sans-serif;cursor:pointer}
+#send:disabled{opacity:.5}.text{color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+</style></head><body><main>
+<h1>Hide a gift in my home</h1>
+<p>Tap a hiding place, leave me a hint, and put your message inside.</p>
+<div id="room">
+<svg viewBox="0 0 400 300" role="img" aria-label="Elegant candlelit living room with a Christmas tree, fireplace, window, bookshelf, velvet sofa and rug">
+<defs><radialGradient id="g"><stop stop-color="#ffcf7a" stop-opacity=".55"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient></defs>
+<path fill="#1f3d36" d="M0 0h400v215H0z"/><path fill="#4a2c20" d="M0 215h400v85H0z"/>
+<path stroke="#c9a45c" fill="none" d="M0 14h400M0 160h400M8 168h60v38H8zM132 168h60v38h-60zM200 168h60v38h-60z"/>
+<path stroke="#3a2118" d="M0 238h400M0 262h400M0 286h400"/>
+<path fill="#0f1b3a" d="M150 38q40-28 80 0v82h-80z"/><path stroke="#eadfc8" stroke-width="4" fill="none" d="M150 38q40-28 80 0v82h-80zM190 25v95M150 75h80"/>
+<g fill="#fff"><circle cx="165" cy="55" r="1.5"/><circle cx="212" cy="95" r="1.5"/><circle cx="176" cy="100" r="1.5"/><circle cx="208" cy="50" r="5"/></g>
+<path fill="#7d2434" d="M128 22h30q2 70-14 120h-16zM252 22h-30q-2 70 14 120h16z"/><path stroke="#c9a45c" stroke-width="4" d="M122 21h136"/>
+<path fill="#e9ddc9" d="M14 112h104v103H14z"/><path fill="#cbb89c" d="M6 103h120v11H6z"/><path fill="#1c100c" d="M38 215v-48q28-30 56 0v48z"/>
+<ellipse cx="66" cy="195" rx="70" ry="55" fill="url(#g)"/><path fill="#f08a2c" d="M54 212q-8-22 14-40 0 14 12 20 8 14-2 20z"/><path fill="#ffd56b" d="M61 212q-3-12 8-21 9 12 2 21z"/>
+<path fill="none" stroke="#2f6b4d" stroke-width="9" d="M8 107q29 22 58 0 29 22 58 0"/>
+<path fill="#a3283a" d="M26 116h14v26h10v10H26z"/><path fill="#fff" d="M25 114h16v7H25z"/>
+<path fill="#eadfc8" d="M84 85h6v18h-6zM98 77h6v26h-6z"/><g fill="#ffd56b"><circle cx="87" cy="80" r="4"/><circle cx="101" cy="72" r="4"/></g>
+<path fill="#4a2c20" stroke="#c9a45c" d="M296 38h88v92h-88z"/><path stroke="#c9a45c" stroke-width="3" d="M296 69h88M296 100h88"/>
+<path stroke="#d9c49a" stroke-width="20" stroke-dasharray="6 3" d="M302 55h70M306 86h70M302 117h50"/>
+<ellipse cx="185" cy="264" rx="125" ry="28" fill="#7d2434" stroke="#c9a45c" stroke-width="3"/>
+<path fill="#8c5a2b" d="M335 232h16v20h-16z"/>
+<path fill="#1f5c43" stroke="#123b2b" d="M343 88l28 46h-13l30 46h-16l27 56H287l27-56h-16l30-46h-13z"/>
+<path fill="none" stroke="#f3d57f" stroke-width="3" stroke-linecap="round" stroke-dasharray="0 9" d="M322 134q22 16 43-2M310 179q34 22 66-3M296 226q48 24 94-3"/>
+<g fill="#c8374a"><circle cx="338" cy="122" r="5"/><circle cx="360" cy="171" r="5"/><circle cx="318" cy="217" r="5"/></g>
+<g fill="#e9c46a"><circle cx="352" cy="148" r="5"/><circle cx="325" cy="164" r="5"/><circle cx="362" cy="214" r="5"/><path d="m343 70 6 13 14 2-10 10 3 14-13-7-13 7 3-14-10-10 14-2z"/></g>
+<ellipse cx="343" cy="160" rx="70" ry="105" fill="url(#g)"/>
+<path fill="#8a2f41" d="M145 170q0-18 18-18h86q18 0 18 18v62H145z"/><path fill="#a13b4f" d="M130 195q22-8 24 8v37h-24zM282 195q-22-8-24 8v37h24zM150 208h112v30H150z"/>
+<path fill="#e9c46a" d="M165 178h34v30h-34z"/><path stroke="#c9a45c" stroke-width="5" d="M140 240v9M272 240v9"/>
+</svg>
+</div>
+<form id="login" class="card" hidden><label for="em">Your email</label><input id="em" type="email" required><label for="pw">Password</label><input id="pw" type="password" required><button style="margin-top:12px;padding:10px 20px">Open my home</button></form>
+<div id="hunt"></div>
+<form id="f" class="card">
+<p id="where" style="margin-top:0">No hiding place chosen yet.</p>
+<label for="n">Your name</label><input id="n" maxlength="40" required>
+<label for="h">Your hint</label><input id="h" maxlength="120" required placeholder="I’m somewhere warm…">
+<label for="m">Message inside the gift</label><textarea id="m" rows="4" maxlength="400" required></textarea>
+<button id="send" disabled>Hide my gift</button>
+</form>
+<p id="status" role="status">Lighting the fire…</p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const spots=[["behind the curtain",35,32],["in the stocking",9,46],["by the fireplace",16,66],["on the bookshelf",78,24],["under the tree",86,82],["behind the cushion",45,64],["under the rug",46,90]];
+const practice=[{key:"p",name:"Santa (practice)",spot:4,hint:"I wait where the branches glow.",message:"Merry Christmas! 🎄 May all your wishes come true."}];
+const $=id=>document.getElementById(id),el=(t,x,c)=>{const e=document.createElement(t);e.textContent=x||"";if(c)e.className=c;return e};
+let pick=-1,gifts=[],found=new Set();
+const locked=()=>{const d=new Date();return d.getMonth()===11&&d.getDate()<25};
+const buttons=spots.map(([name,x,y],i)=>{const b=el("button","","spot");b.type="button";b.style.left=x+"%";b.style.top=y+"%";b.ariaLabel=name;b.title=name;b.ariaPressed=false;
+b.onclick=()=>{pick=i;buttons.forEach((o,j)=>{o.ariaPressed=j===i;o.textContent=j===i?"🎁":""});$("where").textContent="Hiding place: "+name+".";
+if(!locked()||!gifts.length){const here=(gifts.length?gifts:practice).filter(g=>g.spot===i);here.forEach(g=>found.add(g.key));draw(here.length?"You found it "+name+"! 🎉":"Nothing "+name+". Try another spot.")}};
+$("room").append(b);return b});
+function draw(note){const list=gifts.length?gifts:practice,wait=gifts.length&&locked();
+$("hunt").replaceChildren(el("h2",wait?"Your gifts open on December 25":"Find your gifts"));
+if(wait)return;
+$("hunt").append(el("p",note||"Read a hint, then tap the hiding place in the room."));
+list.forEach(g=>{const a=el("article","","card");a.append(el("strong",g.name+"’s gift"),el("p","Hint: "+g.hint,"text"));
+if(found.has(g.key))a.append(el("p","💌 "+g.message,"text"));$("hunt").append(a)})}
+const SUPABASE_URL="https://rnzkkqkjetiatlcbnxyf.supabase.co";
+const SUPABASE_KEY="sb_publishable_4xbmRx69xFGnEtcsnqATWw_YQb5JWy0";
+const owner=location.hash==="#me";
+if(owner){$("f").hidden=true;$("login").hidden=false;$("hunt").replaceChildren()}else $("hunt").hidden=true;
+if(!window.supabase||SUPABASE_URL.startsWith("PASTE")){$("status").textContent="The home isn’t connected yet."}
+else{const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+$("status").textContent="";$("send").disabled=false;
+const load=async()=>{const {data,error}=await db.from("gifts").select("*").order("id");
+if(error){$("status").textContent="Couldn’t open your gifts. Refresh and try again.";return}
+gifts=data.map(g=>({...g,key:g.id}));$("login").hidden=true;$("status").textContent=gifts.length+" gift(s) hidden.";draw()};
+if(owner)db.auth.getSession().then(r=>{if(r.data.session)load()});
+$("login").onsubmit=async e=>{e.preventDefault();
+const {error}=await db.auth.signInWithPassword({email:$("em").value,password:$("pw").value});
+if(error)$("status").textContent="Wrong email or password.";else load()};
+$("f").onsubmit=async e=>{e.preventDefault();
+const name=$("n").value.trim(),hint=$("h").value.trim(),message=$("m").value.trim();
+if(pick<0||!name||!hint||!message){$("status").textContent="Choose a hiding place and fill in all three fields.";return}
+$("send").disabled=true;
+const {error}=await db.from("gifts").insert({name,hint,message,spot:pick});
+if(error)$("status").textContent="Your gift wasn’t saved. Please try again.";
+else{$("status").textContent="Your gift is hidden 🤫";$("f").reset()}
+$("send").disabled=false};}
+</script></body></html>
