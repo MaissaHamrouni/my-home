@@ -13,13 +13,15 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,sans-se
 main{max-width:760px;margin:auto;padding:20px 14px}
 h1,h2{font-family:Fraunces,serif;margin:0 0 6px}p{color:var(--soft);margin:6px 0 14px}
 #room{position:relative;border:3px solid #c9a45c;border-radius:18px;overflow:hidden}#room svg{display:block;width:100%}
-.spot{position:absolute;width:44px;height:44px;margin:-22px;border-radius:50%;border:1px solid #f3d57f;background:#0003;color:#fff;cursor:pointer;font-size:22px;line-height:1;padding:0}
+.spot{position:absolute;width:36px;height:36px;margin:-18px;border-radius:50%;border:1px solid #f3d57f;background:#0003;color:#fff;cursor:pointer;font-size:22px;line-height:1;padding:0}
 .spot[aria-pressed=true]{background:#7d2434;border-style:solid}
 .card{background:var(--card);border-radius:16px;padding:16px;margin-top:14px}
 label{display:block;font-weight:700;margin-top:10px}
 input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px}
 #send{width:100%;margin-top:14px;padding:12px;border:0;border-radius:99px;background:var(--accent);color:var(--on);font:700 1rem Nunito,sans-serif;cursor:pointer}
 #send:disabled{opacity:.5}.text{color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+.spot:disabled{cursor:not-allowed;background:#7d2434}
+.btn{margin-top:12px;padding:10px 20px}
 </style></head><body><main>
 <h1>Hide a gift in my home</h1>
 <p>Tap a hiding place, leave me a hint, and put your message inside.</p>
@@ -50,9 +52,11 @@ input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);bor
 <path fill="#e9c46a" d="M165 178h34v30h-34z"/><path stroke="#c9a45c" stroke-width="5" d="M140 240v9M272 240v9"/>
 </svg>
 </div>
-<form id="login" class="card" hidden><label for="em">Your email</label><input id="em" type="email" required><label for="pw">Password</label><input id="pw" type="password" required><button style="margin-top:12px;padding:10px 20px">Open my home</button></form>
+<form id="login" class="card" hidden><h2>Your own home</h2><label for="em">Email</label><input id="em" type="email" required><label for="pw">Password (6 characters or more)</label><input id="pw" type="password" minlength="6" required><button value="in" class="btn">Log in</button> <button value="up" class="btn">Create account</button></form>
+<form id="claim" class="card" hidden><label for="slug">Name your home (small letters, numbers, -)</label><input id="slug" pattern="[a-z0-9\-]{3,30}" required placeholder="sara"><button class="btn">Create my home</button></form>
+<div id="share" class="card" hidden><strong>Your link for friends</strong><p class="text" id="link"></p><button id="out" type="button" class="btn">Log out</button></div>
 <div id="hunt"></div>
-<form id="f" class="card">
+<form id="f" class="card" hidden>
 <p id="where" style="margin-top:0">No hiding place chosen yet.</p>
 <label for="n">Your name</label><input id="n" maxlength="40" required>
 <label for="h">Your hint</label><input id="h" maxlength="120" required placeholder="I’m somewhere warm…">
@@ -63,13 +67,13 @@ input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);bor
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
-const spots=[["behind the curtain",35,32],["in the stocking",9,46],["by the fireplace",16,66],["on the bookshelf",78,24],["under the tree",86,82],["behind the cushion",45,64],["under the rug",46,90]];
+const spots=[["behind the curtain",35,32],["in the stocking",9,46],["by the fireplace",16,66],["on the bookshelf",78,24],["under the tree",86,82],["behind the cushion",45,64],["under the rug",46,90],["behind the right curtain",63,25],["on the window sill",48,39],["by the candles",23,27],["near the top of the tree",87,42],["on the left arm of the sofa",34,74],["on the right arm of the sofa",65,73],["beside the hearth",11,86],["next to the tree",69,89]];
 const practice=[{key:"p",name:"Santa (practice)",spot:4,hint:"I wait where the branches glow.",message:"Merry Christmas! 🎄 May all your wishes come true."}];
 const $=id=>document.getElementById(id),el=(t,x,c)=>{const e=document.createElement(t);e.textContent=x||"";if(c)e.className=c;return e};
-let pick=-1,gifts=[],found=new Set();
+let pick=-1,gifts=[],found=new Set(),taken=new Set();
 const locked=()=>{const d=new Date();return d.getMonth()===11&&d.getDate()<25};
 const buttons=spots.map(([name,x,y],i)=>{const b=el("button","","spot");b.type="button";b.style.left=x+"%";b.style.top=y+"%";b.ariaLabel=name;b.title=name;b.ariaPressed=false;
-b.onclick=()=>{pick=i;buttons.forEach((o,j)=>{o.ariaPressed=j===i;o.textContent=j===i?"🎁":""});$("where").textContent="Hiding place: "+name+".";
+b.onclick=()=>{pick=i;buttons.forEach((o,j)=>{o.ariaPressed=j===i;o.textContent=taken.has(j)?"🎁":j===i?"✓":""});$("where").textContent="Hiding place: "+name+".";
 if(!locked()||!gifts.length){const here=(gifts.length?gifts:practice).filter(g=>g.spot===i);here.forEach(g=>found.add(g.key));draw(here.length?"You found it "+name+"! 🎉":"Nothing "+name+". Try another spot.")}};
 $("room").append(b);return b});
 function draw(note){const list=gifts.length?gifts:practice,wait=gifts.length&&locked();
@@ -80,24 +84,53 @@ list.forEach(g=>{const a=el("article","","card");a.append(el("strong",g.name+"�
 if(found.has(g.key))a.append(el("p","💌 "+g.message,"text"));$("hunt").append(a)})}
 const SUPABASE_URL="https://rnzkkqkjetiatlcbnxyf.supabase.co";
 const SUPABASE_KEY="sb_publishable_4xbmRx69xFGnEtcsnqATWw_YQb5JWy0";
-const owner=location.hash==="#me";
-if(owner){$("f").hidden=true;$("login").hidden=false;$("hunt").replaceChildren()}else $("hunt").hidden=true;
-if(!window.supabase||SUPABASE_URL.startsWith("PASTE")){$("status").textContent="The home isn’t connected yet."}
+const home=new URLSearchParams(location.search).get("home"),say=t=>$("status").textContent=t;
+$("hunt").hidden=true;
+if(!window.supabase){say("The home couldn’t load. Refresh the page.")}
 else{const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-$("status").textContent="";$("send").disabled=false;
-const load=async()=>{const {data,error}=await db.from("gifts").select("*").order("id");
-if(error){$("status").textContent="Couldn’t open your gifts. Refresh and try again.";return}
-gifts=data.map(g=>({...g,key:g.id}));$("login").hidden=true;$("status").textContent=gifts.length+" gift(s) hidden.";draw()};
-if(owner)db.auth.getSession().then(r=>{if(r.data.session)load()});
-$("login").onsubmit=async e=>{e.preventDefault();
-const {error}=await db.auth.signInWithPassword({email:$("em").value,password:$("pw").value});
-if(error)$("status").textContent="Wrong email or password.";else load()};
+say("");
+if(home){
+document.querySelector("h1").textContent="Hide a gift in "+home+"’s home";
+$("f").hidden=false;
+document.querySelector("main>p").textContent="🎁 means a present is already there. Pick an empty circle, leave a hint and write your message.";
+const mark=async()=>{const {data,error}=await db.rpc("taken_spots",{h:home});
+if(error){say("Couldn’t check the hiding places. Refresh the page.");return false}
+taken=new Set(data);
+buttons.forEach((b,i)=>{const t=taken.has(i);b.disabled=t;b.textContent=t?"🎁":i===pick?"✓":"";b.ariaLabel=spots[i][0]+(t?", taken":", available")});
+if(taken.has(pick)){pick=-1;$("where").textContent="Choose an empty hiding place."}
+$("send").disabled=taken.size>=spots.length;
+if(taken.size>=spots.length)say("Every hiding place is full 🎄");return true};
+mark();
 $("f").onsubmit=async e=>{e.preventDefault();
 const name=$("n").value.trim(),hint=$("h").value.trim(),message=$("m").value.trim();
-if(pick<0||!name||!hint||!message){$("status").textContent="Choose a hiding place and fill in all three fields.";return}
+if(pick<0||!name||!hint||!message){say("Choose a hiding place and fill in all three fields.");return}
 $("send").disabled=true;
-const {error}=await db.from("gifts").insert({name,hint,message,spot:pick});
-if(error)$("status").textContent="Your gift wasn’t saved. Please try again.";
-else{$("status").textContent="Your gift is hidden 🤫";$("f").reset()}
-$("send").disabled=false};}
+const spot=pick;
+if(!await mark()){$("send").disabled=false;return}
+if(taken.has(spot)){say("Someone just took that place. Choose another.");return}
+const {error}=await db.from("gifts").insert({home,name,hint,message,spot:pick});
+if(error)say(error.code==="23503"?"This home doesn’t exist. Check the link.":"Your gift wasn’t saved. Please try again.");
+else{say("Your gift is hidden 🤫");$("f").reset();pick=-1;$("where").textContent="No hiding place chosen yet.";await mark();say("Your gift is hidden 🤫")}
+$("send").disabled=taken.size>=spots.length};
+}else{
+document.querySelector("h1").textContent="My Christmas home";
+document.querySelector("main>p").textContent="Log in to find your gifts, or create your own home.";
+const open=async()=>{const {data:{session}}=await db.auth.getSession();
+$("login").hidden=!!session;if(!session)return;
+const {data,error}=await db.from("homes").select("slug").maybeSingle();
+if(error){say("Couldn’t open your home. Refresh and try again.");return}
+$("claim").hidden=!!data;$("share").hidden=false;$("link").textContent=data?location.origin+"/?home="+data.slug:"Name your home first.";
+if(!data)return;
+const r=await db.from("gifts").select("*").eq("home",data.slug).order("id");
+if(r.error){say("Couldn’t open your gifts. Refresh and try again.");return}
+gifts=r.data.map(g=>({...g,key:g.id}));$("hunt").hidden=false;say(gifts.length+" gift(s) hidden.");draw()};
+$("login").onsubmit=async e=>{e.preventDefault();
+const c={email:$("em").value,password:$("pw").value},up=e.submitter&&e.submitter.value==="up";
+const {error}=up?await db.auth.signUp(c):await db.auth.signInWithPassword(c);
+if(error)say(error.message);else{say("");open()}};
+$("claim").onsubmit=async e=>{e.preventDefault();
+const {error}=await db.from("homes").insert({slug:$("slug").value});
+if(error)say(error.code==="23505"?"That name is taken. Try another.":"Couldn’t create your home.");else{say("");open()}};
+$("out").onclick=async()=>{await db.auth.signOut();location.reload()};
+open()}}
 </script></body></html>
